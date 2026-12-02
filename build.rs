@@ -87,17 +87,16 @@ fn main() {
             let swift_runtime =
                 format!("{xcode_path}/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx");
             println!("cargo:rustc-link-search=native={swift_runtime}");
-            println!("cargo:rustc-link-arg=-Wl,-rpath,{swift_runtime}");
         }
         Ok(output) => {
             println!(
-                "cargo:warning=`xcode-select -p` exited non-zero (status={:?}); the Swift runtime rpaths were not added.",
+                "cargo:warning=`xcode-select -p` failed (status={:?}). The linker will not find the Swift compatibility libraries of the Xcode toolchain.",
                 output.status.code()
             );
         }
         Err(error) => {
             println!(
-                "cargo:warning=`xcode-select` could not be invoked ({error}); the Swift runtime rpaths were not added."
+                "cargo:warning=Could not run `xcode-select` ({error}). The linker will not find the Swift compatibility libraries of the Xcode toolchain."
             );
         }
     }

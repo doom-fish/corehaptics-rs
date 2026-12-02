@@ -1,6 +1,21 @@
 import CoreHaptics
-import Dispatch
 import Foundation
+
+private func completeEngineOperation(
+    _ error: Error?,
+    retaining engineBox: EngineBox,
+    _ cb: @convention(c) (UnsafeRawPointer?, UnsafePointer<CChar>?, UnsafeMutableRawPointer?) -> Void,
+    _ ctx: UnsafeMutableRawPointer?
+) {
+    withExtendedLifetime(engineBox) {
+        if let error {
+            let errorDesc = (error as NSError).localizedDescription
+            errorDesc.withCString { cb(nil, $0, ctx) }
+        } else {
+            cb(nil, nil, ctx)
+        }
+    }
+}
 
 // Async thunk for CHHapticEngine.start()
 // Callback signature: (result: *const c_void, error: *const i8, ctx: *mut c_void) -> Void
@@ -12,16 +27,8 @@ public func chrs_engine_start_async(
     ctx: UnsafeMutableRawPointer?
 ) {
     let engineBox = chrsEngineBox(rawEngine)
-    Task {
-        do {
-            try await engineBox.engine.start()
-            cb(nil, nil, ctx)
-        } catch {
-            let errorDesc = (error as NSError).localizedDescription
-            errorDesc.withCString { errorCStr in
-                cb(nil, errorCStr, ctx)
-            }
-        }
+    engineBox.engine.start { error in
+        completeEngineOperation(error, retaining: engineBox, cb, ctx)
     }
 }
 
@@ -35,16 +42,8 @@ public func chrs_engine_stop_async(
     ctx: UnsafeMutableRawPointer?
 ) {
     let engineBox = chrsEngineBox(rawEngine)
-    Task {
-        do {
-            try await engineBox.engine.stop()
-            cb(nil, nil, ctx)
-        } catch {
-            let errorDesc = (error as NSError).localizedDescription
-            errorDesc.withCString { errorCStr in
-                cb(nil, errorCStr, ctx)
-            }
-        }
+    engineBox.engine.stop { error in
+        completeEngineOperation(error, retaining: engineBox, cb, ctx)
     }
 }
 
