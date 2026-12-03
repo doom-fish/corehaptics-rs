@@ -90,7 +90,7 @@ impl HapticEvent {
     }
 
     /// Sets the event type.
-    pub fn set_event_type(&mut self, event_type: HapticEventType) {
+    pub const fn set_event_type(&mut self, event_type: HapticEventType) {
         self.event_type = event_type;
     }
 
@@ -101,7 +101,7 @@ impl HapticEvent {
     }
 
     /// Sets the event start time in seconds.
-    pub fn set_relative_time(&mut self, relative_time: f64) {
+    pub const fn set_relative_time(&mut self, relative_time: f64) {
         self.relative_time = relative_time;
     }
 
@@ -112,7 +112,7 @@ impl HapticEvent {
     }
 
     /// Sets the optional event duration in seconds.
-    pub fn set_duration(&mut self, duration: Option<f64>) {
+    pub const fn set_duration(&mut self, duration: Option<f64>) {
         self.duration = duration;
     }
 
@@ -134,7 +134,7 @@ impl HapticEvent {
     }
 
     /// Sets the optional custom audio resource identifier.
-    pub fn set_audio_resource_id(&mut self, audio_resource_id: Option<AudioResourceId>) {
+    pub const fn set_audio_resource_id(&mut self, audio_resource_id: Option<AudioResourceId>) {
         self.audio_resource_id = audio_resource_id;
     }
 

@@ -86,7 +86,7 @@ impl DynamicParameter {
     }
 
     /// Sets the parameter value.
-    pub fn set_value(&mut self, value: f32) {
+    pub const fn set_value(&mut self, value: f32) {
         self.value = value;
     }
 
@@ -97,7 +97,7 @@ impl DynamicParameter {
     }
 
     /// Sets the relative start time in seconds.
-    pub fn set_relative_time(&mut self, relative_time: f64) {
+    pub const fn set_relative_time(&mut self, relative_time: f64) {
         self.relative_time = relative_time;
     }
 

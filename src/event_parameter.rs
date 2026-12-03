@@ -78,7 +78,7 @@ impl HapticEventParameter {
     }
 
     /// Sets the parameter value.
-    pub fn set_value(&mut self, value: f32) {
+    pub const fn set_value(&mut self, value: f32) {
         self.value = value;
     }
 
